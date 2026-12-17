@@ -4,8 +4,10 @@ section .multiboot
 align 4
 
     dd 0x1BADB002
-    dd 0x00000000
-    dd -(0x1BADB002 + 0x00000000)
+    dd 4
+    dd -(0x1BADB002 + 4)
+    times 5 dd 0
+    dd 0, 800, 600, 32
 section .bss
 align 16
 
@@ -21,6 +23,9 @@ _start:
     cli
     cld
     mov esp, stack_top
+    sub esp, 8
+    push ebx
+    push eax
     call kernel_main
 .detener:
     hlt
